@@ -1,0 +1,67 @@
+{
+  "name": "spacesuit",
+  "version": "1.0.0",
+  "description": "A futuristic canvas for your personal development",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "concurrently \"pnpm run dev:renderer\" \"wait-on http://localhost:5173 && pnpm run dev:main\"",
+    "dev:main": "tsc -p tsconfig.main.json && electron .",
+    "dev:renderer": "vite",
+    "build": "pnpm run build:renderer && pnpm run build:main",
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "dist": "pnpm run build && electron-builder",
+    "dist:mac": "pnpm run build && electron-builder --mac",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["productivity", "ai", "canvas", "personal-development"],
+  "author": "Spacesuit",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/uuid": "^9.0.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^8.2.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "better-sqlite3": "^9.4.3",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.383.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "uuid": "^9.0.0",
+    "zustand": "^4.5.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["electron", "esbuild", "better-sqlite3"]
+  },
+  "build": {
+    "appId": "io.lightmode.spacesuit",
+    "productName": "Spacesuit",
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] }
+      ],
+      "icon": "resources/icon.icns"
+    },
+    "files": [
+      "dist/**/*",
+      "resources/**/*",
+      "src/cities.csv"
+    ],
+    "extraResources": []
+  }
+}
